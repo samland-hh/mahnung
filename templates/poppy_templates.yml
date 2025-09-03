@@ -1,0 +1,18 @@
+# poppy_templates.yml
+# Poppy System URLs nach Mahnstufen
+
+mahnstufe_1:
+  url: "http://192.168.73.10/letsrock/pages/opos.php?action=mahnung1&knr={{knr}}&rnr={{belegnummer}}"
+  beschreibung: "Erste Mahnung in Poppy System"
+
+mahnstufe_2:
+  url: "http://192.168.73.10/letsrock/pages/opos.php?action=mahnung2&knr={{knr}}&rnr={{belegnummer}}"
+  beschreibung: "Zweite Mahnung in Poppy System"
+
+mahnstufe_3:
+  url: "http://192.168.73.10/letsrock/pages/opos.php?action=inkasso&knr={{knr}}&rnr={{belegnummer}}"
+  beschreibung: "Inkasso-Verfahren in Poppy System"
+
+default:
+  url: "http://192.168.73.10/letsrock/pages/opos.php?knr={{knr}}&rnr={{belegnummer}}"
+  beschreibung: "Kunde in Poppy System öffnen"

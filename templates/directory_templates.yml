@@ -1,0 +1,28 @@
+# directory_templates.yml
+# Verzeichnis-Pfade nach Mahnstufen
+
+base_paths:
+  server: "//server/mahnungen"
+  local: "./mahnungen"
+  backup: "//backup/mahnungen"
+
+mahnstufe_1:
+  path: "{{base}}/{{jahr}}/Stufe1/{{kunde_safe}}_{{knr}}"
+  beschreibung: "Verzeichnis für erste Mahnung"
+
+mahnstufe_2:
+  path: "{{base}}/{{jahr}}/Stufe2/{{kunde_safe}}_{{knr}}"
+  beschreibung: "Verzeichnis für zweite Mahnung"
+
+mahnstufe_3:
+  path: "{{base}}/{{jahr}}/Inkasso/{{kunde_safe}}_{{knr}}"
+  beschreibung: "Verzeichnis für Inkasso-Verfahren"
+
+default:
+  path: "{{base}}/{{jahr}}/Offen/{{kunde_safe}}_{{knr}}"
+  beschreibung: "Standard Verzeichnis"
+
+# Archive-Pfade
+archive:
+  path: "{{base}}/Archiv/{{jahr}}/{{kunde_safe}}_{{knr}}"
+  beschreibung: "Archiv-Verzeichnis"

@@ -1,0 +1,24 @@
+# filename_templates.yml
+# Dateiname-Vorlagen nach Mahnstufen
+
+mahnstufe_1:
+  pattern: "Mahnung1_{{knr}}_{{belegnummer}}_{{datum}}.pdf"
+  beschreibung: "Dateiname für erste Mahnung"
+
+mahnstufe_2:
+  pattern: "Mahnung2_{{knr}}_{{belegnummer}}_{{datum}}.pdf"
+  beschreibung: "Dateiname für zweite Mahnung"
+
+mahnstufe_3:
+  pattern: "Inkasso_{{knr}}_{{belegnummer}}_{{datum}}.pdf"
+  beschreibung: "Dateiname für Inkasso-Verfahren"
+
+default:
+  pattern: "Rechnung_{{knr}}_{{belegnummer}}_{{datum}}.pdf"
+  beschreibung: "Standard Dateiname"
+
+# Zusätzliche Varianten
+email_attachment:
+  mahnstufe_1: "Zahlungserinnerung_{{kunde}}_{{belegnummer}}.pdf"
+  mahnstufe_2: "1Mahnung_{{kunde}}_{{belegnummer}}.pdf"
+  mahnstufe_3: "2Mahnung_{{kunde}}_{{belegnummer}}.pdf"

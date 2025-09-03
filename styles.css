@@ -1,0 +1,862 @@
+/* styles.css - Stylesheet für Excel Datenübersicht - Version 2.0 */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #00273e;
+  line-height: 1.6;
+  color: #e0e0e0;
+  overflow: hidden;
+}
+
+/* Layout Container - 3-Bereich Layout */
+.layout-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* Bereich A: Header */
+.header-area {
+  background-color: #00273e;
+  color: #e0e0e0;
+  padding: 1rem 2rem;
+  border-bottom: 2px solid #058331;
+  flex-shrink: 0;
+}
+
+/* Hauptbereich für B und C */
+.main-area {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Bereich B: Datensätze (links, 60% Breite) */
+.data-area {
+  flex: 0 0 60%;
+  padding: 1rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Bereich C: Textbausteine (rechts, 40% Breite) */
+.textblocks-area {
+  flex: 0 0 40%;
+  padding: 1rem;
+  background: #001a2e;
+  border-left: 2px solid #058331;
+  overflow-y: auto;
+}
+
+/* Textbausteine Container */
+.textblocks-container h3 {
+  color: #058331;
+  margin: 0 0 1rem 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.textblock-info {
+  color: #999;
+  font-style: italic;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.textblocks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.textblocks-list.hidden {
+  display: none;
+}
+
+/* Textbaustein Items (für später) */
+.textblock-item {
+  background: #003856;
+  border: 1px solid #058331;
+  border-radius: 6px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.textblock-item:hover {
+  background: #004a6b;
+  border-color: #06a140;
+  transform: translateX(2px);
+}
+
+.textblock-item h4 {
+  margin: 0 0 0.5rem 0;
+  color: #058331;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.textblock-item p {
+  margin: 0;
+  color: #e0e0e0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+/* Operator Selection Styling */
+.operator-selection {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.operator-selection label {
+  color: #e0e0e0;
+  font-weight: 500;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.operator-select {
+  background: #003856;
+  color: #e0e0e0;
+  border: 1px solid #058331;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 60px;
+}
+
+.operator-select:hover {
+  border-color: #06a140;
+  background: #004a6b;
+}
+
+.operator-select:focus {
+  outline: none;
+  border-color: #06a140;
+  box-shadow: 0 0 0 2px rgba(5, 131, 49, 0.2);
+}
+
+/* Header Styles */
+header {
+  /* Styles werden jetzt durch .header-area abgedeckt */
+}
+
+/* Header Layout - kompakt, max 2 Zeilen */
+.header-content {
+  max-width: none;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  height: auto;
+  min-height: auto;
+}
+
+/* Linker Header-Bereich: über B-Bereich (60%) - 3 Spalten */
+.header-left-section {
+  flex: 0 0 60%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+
+/* Spalte 1: Generiert & Excel (2-zeilig) */
+.header-col-1 {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 180px;
+}
+
+.header-col-1 .timestamp {
+  font-weight: 500;
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+
+.header-col-1 .excel-info {
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: #999;
+  font-style: italic;
+  line-height: 1.1;
+}
+
+/* Spalte 2: Anzahl Datensätze */
+.header-col-2 {
+  text-align: center;
+  min-width: 140px;
+}
+
+.header-col-2 .record-count {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #058331;
+}
+
+/* Spalte 3: Filter Buttons */
+.header-col-3 {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Rechter Header-Bereich: über C-Bereich (40%) - 2 Spalten */
+.header-right-section {
+  flex: 0 0 40%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Poppy Container mit Abstand */
+.poppy-container {
+  padding-right: 0.5rem;
+}
+
+/* Operator Selection kompakter */
+.operator-selection {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.operator-selection label {
+  color: #e0e0e0;
+  font-weight: 500;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.operator-select {
+  background: #003856;
+  color: #e0e0e0;
+  border: 1px solid #058331;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 50px;
+}
+
+/* Poppy Link kompakter */
+.poppy-container {
+  padding-right: 0.5rem;
+}
+
+.poppy-link {
+  color: #058331;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #058331;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.timestamp {
+  font-weight: 300;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.record-count {
+  font-weight: 500;
+  font-size: 1rem;
+  color: #058331;
+}
+
+/* Filter Toggle Buttons - kompakter */
+.filter-toggle {
+  display: flex;
+  background: rgba(5, 131, 49, 0.1);
+  border-radius: 6px;
+  padding: 3px;
+  gap: 3px;
+  width: fit-content;
+}
+
+.toggle-btn {
+  background: transparent;
+  color: #e0e0e0;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.toggle-btn:hover {
+  background: rgba(5, 131, 49, 0.2);
+  color: #058331;
+}
+
+.toggle-btn.active {
+  background: #058331;
+  color: #e0e0e0;
+  box-shadow: 0 2px 8px rgba(5, 131, 49, 0.3);
+}
+
+.poppy-link {
+  color: #058331;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid #058331;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.poppy-link:hover {
+  background-color: #058331;
+  color: #e0e0e0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(5, 131, 49, 0.3);
+}
+
+/* Main Content - angepasst für neues Layout */
+main {
+  /* Styles werden jetzt durch .main-area und .data-area abgedeckt */
+}
+
+.table-container {
+  background: #2a2a2a;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  border: 1px solid #058331;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+}
+
+.table-container table {
+  flex: 1;
+  min-height: 0;
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+}
+
+table thead {
+  flex-shrink: 0;
+  background: #058331;
+  position: relative;
+  z-index: 10;
+}
+
+table tbody {
+  flex: 1;
+  overflow-y: auto;
+  display: block;
+}
+
+/* Spaltenbreiten anpassen */
+table thead tr,
+table tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+/* Spezielle Spaltenbreiten */
+th:nth-child(1), td:nth-child(1) { width: 40px; }   /* Nr. */
+th:nth-child(2), td:nth-child(2) { width: 60px; }   /* KdNr - schmaler */
+th:nth-child(3), td:nth-child(3) { width: 100px; }  /* RNr */
+th:nth-child(4), td:nth-child(4) { width: 220px; }  /* Kunde / Endkunde - breiter */
+th:nth-child(5), td:nth-child(5) { width: 80px; }   /* von */
+th:nth-child(6), td:nth-child(6) { width: 80px; }   /* Z-Ziel */
+th:nth-child(7), td:nth-child(7) { width: 80px; }   /* Betrag */
+th:nth-child(8), td:nth-child(8) { width: 70px; }   /* M-Stufe */
+
+/* Header-Tooltips für Erklärungen */
+th[title] {
+  position: relative;
+  cursor: help;
+}
+
+/* RNr klickbar */
+.rnr-clickable {
+  cursor: pointer;
+  color: #2171b5;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  padding: 2px 4px;
+  border-radius: 3px;
+  display: inline-block;
+  width: 100%;
+}
+
+.rnr-clickable:hover {
+  background-color: rgba(33, 113, 181, 0.2);
+  text-decoration: underline;
+}
+
+/* Table Styles */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+thead {
+  background: #058331;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: #e0e0e0;
+  border-bottom: 2px solid #046d2a;
+  white-space: nowrap;
+  background: #058331;
+}
+
+/* Rechtsbündige Spalten */
+.text-right {
+  text-align: right;
+}
+
+tbody tr {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #444;
+  color: #e0e0e0;
+  background-color: #3a3a3a;
+}
+
+tbody tr:hover {
+  background-color: #4a4a4a;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(33, 113, 181, 0.2);
+}
+
+/* NEUE BLAUE FARBEN FÜR AUSGEWÄHLTE ZEILE */
+tbody tr.selected {
+  background-color: #4a90e2 !important;
+  border-left: 4px solid #2171b5;
+  transform: translateY(0);
+  color: #ffffff;
+}
+
+tbody tr.selected:hover {
+  background-color: #4a90e2 !important;
+}
+
+tbody tr.selected td {
+  color: #ffffff;
+}
+
+tbody tr.selected .currency {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+td {
+  padding: 0.8rem 1rem;
+  vertical-align: top;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+/* Alternating row colors */
+tbody tr:nth-child(even) {
+  background-color: #454545;
+}
+
+tbody tr:nth-child(even):hover {
+  background-color: #4a4a4a;
+}
+
+/* Row visibility states */
+.data-row.not-due.hide-not-due {
+  display: none;
+}
+
+.data-row.due {
+  /* Fällige Datensätze können visuell hervorgehoben werden */
+}
+
+.data-row.not-due {
+  /* Nicht fällige Datensätze normal anzeigen */
+}
+
+/* NEUE BLAUE FARBE FÜR LAUFENDE NUMMER */
+.row-number {
+  font-weight: 600;
+  color: #2171b5;
+  text-align: center;
+  width: 40px;
+  min-width: 40px !important;
+  background-color: rgba(33, 113, 181, 0.1);
+  font-size: 0.75rem;
+}
+
+/* NEUE BLAUE FARBE FÜR WÄHRUNGSFORMATIERUNG */
+.currency {
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+  color: #2171b5;
+  font-size: 0.75rem;
+}
+
+/* Belegnummer klickbar */
+.belegnr-clickable {
+  cursor: pointer;
+  color: #058331;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+.belegnr-clickable:hover {
+  background-color: rgba(5, 131, 49, 0.1);
+  text-decoration: underline;
+}
+
+/* Copy Feedback Animation */
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateY(-10px); }
+  20% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+
+/* Footer Styles */
+footer {
+  background: #001a2e;
+  border-top: 2px solid #058331;
+  padding: 1.5rem;
+  margin-top: auto;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.instruction {
+  color: #058331;
+  font-style: italic;
+  margin: 0;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.details {
+  margin-top: 1rem;
+  padding: 1.5rem;
+  background: #002d4a;
+  border-radius: 8px;
+  border-left: 4px solid #058331;
+  animation: slideIn 0.3s ease-out;
+  color: #e0e0e0;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.details.hidden {
+  display: none;
+}
+
+.details h3 {
+  margin: 0 0 1.5rem 0;
+  color: #058331;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.detail-item {
+  background: #003856;
+  padding: 1rem;
+  border-radius: 6px;
+  border: 1px solid #058331;
+  transition: all 0.2s ease;
+}
+
+.detail-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+  border-color: #2171b5;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #058331;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detail-value {
+  color: #e0e0e0;
+  word-break: break-word;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.empty-value {
+  color: #999;
+  font-style: italic;
+  opacity: 0.7;
+}
+
+/* Links in details */
+.detail-value a {
+  color: #058331;
+  text-decoration: none;
+}
+
+.detail-value a:hover {
+  color: #06a140;
+  text-decoration: underline;
+}
+
+/* Empty State */
+.empty-message {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: #001a2e;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  border: 1px solid #058331;
+}
+
+.empty-message h2 {
+  color: #058331;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  font-weight: 300;
+}
+
+.empty-message p {
+  color: #999;
+  font-size: 1.2rem;
+}
+
+/* Expandable text button */
+.expand-btn {
+  background: #058331;
+  color: #e0e0e0;
+  border: none;
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.expand-btn:hover {
+  background: #06a140;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(5, 131, 49, 0.3);
+}
+
+/* Responsive Design - angepasst für 3-Bereich Layout */
+@media (max-width: 1024px) {
+  .main-area {
+    flex-direction: column;
+  }
+  
+  .data-area {
+    flex: 0 0 60%;
+  }
+  
+  .textblocks-area {
+    flex: 0 0 40%;
+    border-left: none;
+    border-top: 2px solid #058331;
+  }
+  
+  .header-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+  
+  .header-left-section,
+  .header-right-section {
+    flex: 1;
+  }
+  
+  .header-right-section {
+    align-items: flex-start;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-left-section {
+    gap: 0.3rem;
+  }
+  
+  .header-info .timestamp,
+  .header-counts .record-count {
+    font-size: 0.9rem;
+  }
+  
+  .header-info .excel-info {
+    font-size: 0.8rem;
+  }
+
+  .toggle-btn {
+    font-size: 0.8rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .main-area {
+    flex-direction: column;
+  }
+  
+  .data-area {
+    flex: 0 0 50%;
+    padding: 0.5rem;
+  }
+  
+  .textblocks-area {
+    flex: 0 0 50%;
+    padding: 0.5rem;
+    border-left: none;
+    border-top: 2px solid #058331;
+  }
+
+  .table-container {
+    overflow-x: auto;
+    border-radius: 6px;
+  }
+
+  table {
+    min-width: 600px;
+  }
+
+  th, td {
+    padding: 0.6rem 0.8rem;
+    min-width: 120px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-content {
+    padding: 0.5rem 0;
+  }
+
+  .header-content span,
+  .poppy-link {
+    font-size: 0.8rem;
+  }
+
+  main {
+    padding: 0.5rem;
+  }
+
+  th, td {
+    padding: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  footer {
+    padding: 1rem;
+  }
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background-color: #2a2a2a !important;
+    color: black !important;
+  }
+
+  header {
+    background: #00273e !important;
+    color: #e0e0e0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  thead {
+    background: #058331 !important;
+    color: #e0e0e0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .table-container {
+    box-shadow: none;
+    border: 1px solid #ddd;
+    background: #2a2a2a !important;
+  }
+
+  tbody tr:hover {
+    background-color: transparent !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .details {
+    page-break-inside: avoid;
+    background: #f0f0f0 !important;
+    color: black !important;
+  }
+
+  .instruction {
+    display: none;
+  }
+
+  .poppy-link {
+    display: none;
+  }
+}

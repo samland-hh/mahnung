@@ -1,0 +1,72 @@
+# email_templates.yml
+# E-Mail Textbausteine nach Mahnstufen
+
+mahnstufe_1:
+  betreff: "Zahlungserinnerung - Rechnung {{belegnummer}}"
+  text: |
+    Sehr geehrte Damen und Herren,
+
+    hiermit möchten wir Sie daran erinnern, dass die Rechnung {{belegnummer}} 
+    vom {{beleg_datum}} über {{rechnungs_betrag}} EUR noch nicht beglichen wurde.
+
+    Das Zahlungsziel war der {{faellig_am}}.
+
+    Wir bitten um umgehende Begleichung des offenen Betrages.
+    Bei Rückfragen stehen wir Ihnen gerne zur Verfügung.
+
+    Mit freundlichen Grüßen
+    {{operator}}
+    
+    Kunde: {{kunde}}
+    KdNr: {{knr}}
+
+mahnstufe_2:
+  betreff: "1. Mahnung - Rechnung {{belegnummer}}"
+  text: |
+    Sehr geehrte Damen und Herren,
+
+    trotz unserer Zahlungserinnerung ist die Rechnung {{belegnummer}} 
+    vom {{beleg_datum}} über {{rechnungs_betrag}} EUR noch immer offen.
+
+    Ursprüngliches Zahlungsziel: {{faellig_am}}
+
+    Wir setzen Ihnen hiermit eine Nachfrist von 14 Tagen zur Begleichung.
+    Sollten Sie bereits gezahlt haben, betrachten Sie dieses Schreiben als gegenstandslos.
+
+    Andernfalls sehen wir uns genötigt, weitere Schritte einzuleiten.
+
+    Mit freundlichen Grüßen
+    {{operator}}
+    
+    Kunde: {{kunde}}
+    KdNr: {{knr}}
+
+mahnstufe_3:
+  betreff: "2. Mahnung - Letzte Aufforderung {{belegnummer}}"
+  text: |
+    Sehr geehrte Damen und Herren,
+
+    die Rechnung {{belegnummer}} vom {{beleg_datum}} über {{rechnungs_betrag}} EUR 
+    ist trotz mehrfacher Mahnung noch nicht beglichen.
+
+    Dies ist unsere letzte Aufforderung zur außergerichtlichen Beilegung.
+
+    Bei Nichtzahlung innerhalb von 7 Tagen werden wir das Inkasso-Verfahren 
+    einleiten, was zusätzliche Kosten für Sie bedeutet.
+
+    Mit freundlichen Grüßen
+    {{operator}}
+    
+    Kunde: {{kunde}}
+    KdNr: {{knr}}
+
+default:
+  betreff: "Zahlungserinnerung - {{belegnummer}}"
+  text: |
+    Sehr geehrte Damen und Herren,
+
+    wir möchten Sie an die noch offene Rechnung {{belegnummer}} 
+    vom {{beleg_datum}} über {{rechnungs_betrag}} EUR erinnern.
+
+    Mit freundlichen Grüßen
+    {{operator}}
